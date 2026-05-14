@@ -1,0 +1,23 @@
+# Netlify configuration for MTracker
+# This is a SEPARATE Netlify site from Sypshield.
+# When connecting in Netlify, choose "Add new site" → "Import an existing project"
+# and select THIS repository (not the Sypshield one).
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# No shared environment variables, no shared site link. The two apps
+# only "coexist" at the account level. Each site has its own env vars
+# (set in Netlify UI → Site settings → Environment variables).
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Optional: prevent indexing of preview deploys
+[context.deploy-preview]
+  [context.deploy-preview.environment]
+    ROBOTS = "noindex"
